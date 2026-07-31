@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Girlfriend Day, Kiki! 💜</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Canvas background untuk particles -->
+    <canvas id="particleCanvas"></canvas>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- 1. LOADING SCREEN -->
+    <section id="loadingScreen" class="active">
+        <div class="loading-content">
+            <div class="heart-pulse-main">💜</div>
+            <p id="loadingText" class="glow-text">Someone prepared something special for you...</p>
+            <button id="openHeartBtn" class="btn-primary glow-btn hidden">
+                <i class="fa-solid fa-heart"></i> Open My Heart
+            </button>
+        </div>
+    </section>
+
+    <!-- DOOR ANIMATION OVERLAY -->
+    <div id="doorOverlay" class="door-overlay">
+        <div class="door door-left"></div>
+        <div class="door door-right"></div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <main id="mainApp" class="hidden">
+
+        <!-- MUSIC PLAYER (FIXED FLOATING) -->
+        <div class="music-player-glass" id="musicPlayer">
+            <div class="player-info">
+                <i class="fa-solid fa-compact-disc cd-spin"></i>
+                <div class="track-details">
+                    <span id="trackTitle" class="track-title">Until I Found You</span>
+                    <span id="trackArtist" class="track-artist">Stephen Sanchez</span>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button id="prevBtn"><i class="fa-solid fa-backward-step"></i></button>
+                <button id="playPauseBtn" class="play-btn"><i class="fa-solid fa-play"></i></button>
+                <button id="nextBtn"><i class="fa-solid fa-forward-step"></i></button>
+            </div>
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="volume-container">
+                <i class="fa-solid fa-volume-high"></i>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.7">
+            </div>
+            <!-- AUDIO ELEMENT TERHUBUNG LANGSUNG KE CATBOX -->
+            <audio id="audioElement" loop src="https://files.catbox.moe/vqq3qg.aac"></audio>
+        </div>
+
+        <!-- 2. WELCOME / HERO SECTION -->
+        <section id="hero" class="glass-section">
+            <div class="hero-content">
+                <div class="badge-tag">1 Agustus • Girlfriend Day</div>
+                <h1 class="gradient-text title-large">Happy Girlfriend Day</h1>
+                <h2 class="sub-title">Untuk <span class="highlight-name">Kiki 💜</span></h2>
+                
+                <div class="typing-box glass-card">
+                    <p id="typingElement"></p>
+                </div>
+
+                <!-- COUNTDOWN -->
+                <div class="countdown-box glass-card">
+                    <h3 class="box-title"><i class="fa-solid fa-clock"></i> Countdown to 1st August</h3>
+                    <div id="countdownTimer" class="timer-display">
+                        <div><span id="days">00</span><small>Hari</small></div>
+                        <div><span id="hours">00</span><small>Jam</small></div>
+                        <div><span id="minutes">00</span><small>Menit</small></div>
+                        <div><span id="seconds">00</span><small>Detik</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PHOTO GALLERY SLIDESHOW (7 FOTO KIKI) -->
+        <section id="gallery" class="glass-section">
+            <h2 class="section-title"><i class="fa-solid fa-images"></i> Precious Memories</h2>
+            <p class="section-sub">7 Momen indah bersama Kiki</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-card glass-card" onclick="openFullscreen(this)"><img src="https://i.ibb.co/C5kZTbvv/photo1.jpg" alt="Memory 1"><div class="card-overlay"><i class="fa-solid fa-expand"></i><span>Foto 1</span></div></div>
+                <div class="gallery-card glass-card" onclick="openFullscreen(this)"><img src="https://i.ibb.co/3ypnvjxC/photo2.jpg" alt="Memory 2"><div class="card-overlay"><i class="fa-solid fa-expand"></i><span>Foto 2</span></div></div>
+                <div class="gallery-card glass-card" onclick="openFullscreen(this)"><img src="https://i.ibb.co/tTGxQc6Y/photo3.jpg" alt="Memory 3"><div class="card-overlay"><i class="fa-solid fa-expand"></i><span>Foto 3</span></div></div>
+                <div class="gallery-card glass-card" onclick="openFullscreen(this)"><img src="https://i.ibb.co/XZ0Dpbqh/photo4.jpg" alt="Memory 4"><div class="card-overlay"><i class="fa-solid fa-expand"></i><span>Foto 4</span></div></div>
+                <div class="gallery-card glass-card" onclick="openFullscreen(this)"><img src="https://i.ibb.co/mCbpQHNm/photo5.jpg" alt="Memory 5"><div class="card-overlay"><i class="fa-solid fa-expand"></i><span>Foto 5</span></div></div>
+                <div class="gallery-card glass-card" onclick="openFullscreen(this)"><img src="https://i.ibb.co/cXK4JFXS/photo6.jpg" alt="Memory 6"><div class="card-overlay"><i class="fa-solid fa-expand"></i><span>Foto 6</span></div></div>
+                <div class="gallery-card glass-card" onclick="openFullscreen(this)"><img src="https://i.ibb.co/FF9xx48/photo7.jpg" alt="Memory 7"><div class="card-overlay"><i class="fa-solid fa-expand"></i><span>Foto 7</span></div></div>
+            </div>
+        </section>
+
+        <!-- 4. LOVE LETTER -->
+        <section id="loveLetter" class="glass-section">
+            <h2 class="section-title"><i class="fa-solid fa-envelope-open-text"></i> Surat Untuk Kiki</h2>
+            <div class="letter-container glass-card">
+                <div class="letter-header">
+                    <h3>Dear Kiki,</h3>
+                    <p class="letter-date">1 Agustus 2026</p>
+                </div>
+                <div class="letter-body fade-in-text">
+                    <p>Selamat Hari Girlfriend, Kiki. Hari ini mungkin cuma satu hari biasa di kalender bagi kebanyakan orang, tapi buat aku, hari ini adalah momen kecil di mana aku ingin berhenti sejenak dari seluruh kesibukan dunia untuk memberi tahu kamu betapa berartinya kehadiranmu dalam hidupku.</p>
+                    <p>Kalau aku boleh jujur, membuat website ini bukan sekadar tentang menyusun baris-baris kode, warna ungu, atau efek animasi melayang. Ini adalah caraku merangkum rasa terima kasih yang terkadang terlalu luas untuk diucapkan langsung secara lisan.</p>
+                    <p>Terima kasih ya, Ki. Terima kasih sudah hadir dan membawa begitu banyak warna hangat dalam hari-hariku. Selamat Girlfriend Day, Kiki manisku. Tetaplah jadi dirimu yang hangat dan mengagumkan. 💜</p>
+                </div>
+                <div class="letter-footer">
+                    <p>Dengan seluruh rasa sayang,</p>
+                    <p class="signature">Seseorang yang Selalu Mengagumimu ✨</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TIMELINE HUBUNGAN -->
+        <section id="timeline" class="glass-section">
+            <h2 class="section-title"><i class="fa-solid fa-timeline"></i> Perjalanan Kita</h2>
+            <div class="timeline-container">
+                <div class="timeline-item glass-card"><div class="timeline-dot"></div><div class="timeline-date">Awal Kenalan</div><h3>Titik Awal</h3><p>Momen pertama kali menyapa. Sebuah awal sederhana yang berubah jadi cerita indah.</p></div>
+                <div class="timeline-item glass-card"><div class="timeline-dot"></div><div class="timeline-date">Mulai Dekat</div><h3>Saling Mengenal</h3><p>Mulai menemukan kecocokan, obrolan seru, dan kenyamanan yang belum pernah dirasakan.</p></div>
+                <div class="timeline-item glass-card highlight-timeline"><div class="timeline-dot"></div><div class="timeline-date">Hari Ini</div><h3>Happy Girlfriend Day</h3><p>Merayakan kehadiranmu yang sangat berharga dalam hidupku 💜</p></div>
+            </div>
+        </section>
+
+        <!-- 6. 10 PERTANYAAN HUBUNGAN -->
+        <section id="questionsSection" class="glass-section">
+            <h2 class="section-title"><i class="fa-solid fa-clipboard-question"></i> 10 Questions About Us</h2>
+            <div class="quiz-wizard glass-card">
+                <div class="wizard-header">
+                    <span id="questionStep">Question 1 of 10</span>
+                    <div class="wizard-progress-bar"><div id="wizardProgress" style="width: 10%;"></div></div>
+                </div>
+                <div id="questionContainer" class="question-container"></div>
+                <div class="wizard-buttons">
+                    <button id="prevQBtn" class="btn-secondary" disabled><i class="fa-solid fa-arrow-left"></i> Prev</button>
+                    <button id="nextQBtn" class="btn-primary">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. INTERACTIVE ZONE -->
+        <section id="interactiveZone" class="glass-section">
+            <h2 class="section-title"><i class="fa-solid fa-box-archive"></i> Interactive Memory Zone</h2>
+            <div class="interactive-grid">
+                <div class="feature-card glass-card">
+                    <i class="fa-solid fa-gift feature-icon"></i>
+                    <h3>Memory Box</h3>
+                    <p>Klik kotak untuk membuka kenangan manis kita!</p>
+                    <button class="btn-primary" onclick="openMemoryBox()"><i class="fa-solid fa-box-open"></i> Buka Kotak</button>
+                </div>
+                <div class="feature-card glass-card">
+                    <i class="fa-solid fa-crystal-ball feature-icon"></i>
+                    <h3>Fortune Love</h3>
+                    <p id="quoteDisplay">"Klik tombol di bawah untuk quote romantis hari ini."</p>
+                    <button class="btn-primary" onclick="generateFortuneQuote()"><i class="fa-solid fa-wand-magic-sparkles"></i> Random Quote</button>
+                </div>
+                <div class="feature-card glass-card">
+                    <i class="fa-solid fa-heart-circle-bolt feature-icon"></i>
+                    <h3>Love Meter</h3>
+                    <div class="meter-bar"><div id="meterFill" class="meter-fill"></div></div>
+                    <span id="meterPercent" class="meter-text">0%</span>
+                    <button class="btn-primary" onclick="startLoveMeter()"><i class="fa-solid fa-gauge-high"></i> Hitung Kecocokan</button>
+                </div>
+                <div class="feature-card glass-card">
+                    <i class="fa-solid fa-user-secret feature-icon"></i>
+                    <h3>Secret Message</h3>
+                    <p>Ada pesan rahasia khusus Kiki...</p>
+                    <button class="btn-primary" onclick="triggerSecretMessage()"><i class="fa-solid fa-key"></i> Buka Rahasia</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. ENDING -->
+        <section id="ending" class="glass-section text-center">
+            <h1 class="gradient-text title-large">Happy Girlfriend Day, Kiki! 💜</h1>
+            <p class="ending-sub">Thank You For Everything. You Are Loved Beyond Words.</p>
+            <button class="btn-primary glow-btn" onclick="triggerFireworks()"><i class="fa-solid fa-burst"></i> Rayakan Dengan Fireworks</button>
+        </section>
+
+        <footer class="footer-text">
+            Made with 💜 exclusively for Kiki • 1 Agustus 2026
+        </footer>
+    </main>
+
+    <!-- FULLSCREEN MODAL FOR PHOTOS -->
+    <div id="photoModal" class="modal-overlay" onclick="closeFullscreen()">
+        <span class="close-btn">&times;</span>
+        <img id="modalImg" src="" alt="Fullscreen Photo">
+    </div>
+
+    <!-- POPUP MODAL GENERAL -->
+    <div id="popupModal" class="modal-overlay">
+        <div class="popup-card glass-card">
+            <h3 id="popupTitle">Title</h3>
+            <p id="popupContent">Content...</p>
+            <button class="btn-primary" onclick="closePopup()">Tutup</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
